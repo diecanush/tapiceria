@@ -589,7 +589,7 @@ render_page_start('Presupuestos por muebles');
       <tr><td><?= h((string) ($printItem['tipo_mueble'] ?? 'Mueble')) ?></td><td><?= h((string) ($printItem['trabajo_tipo'] ?? '')) ?></td><td><?= $printQuantity ?></td><td class="money"><?= money($printLabor) ?></td><td class="money"><?= money($printMaterials) ?></td></tr>
     <?php endforeach; ?>
     </tbody>
-    <tfoot><tr><td colspan="4">Total mano de obra + materiales</td><td class="money"><?= money($viewLabor + $viewMaterials) ?></td></tr></tfoot>
+    <tfoot><tr><td colspan="4">Total del presupuesto</td><td class="money"><?= money($viewTotal) ?></td></tr></tfoot>
   </table>
 </section>
 <?php endif; ?>
