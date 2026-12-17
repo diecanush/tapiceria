@@ -1,0 +1,16 @@
+﻿const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const source = fs.readFileSync(path.join(__dirname, '../assets/js/presupuesto_editor_v2_component_utf8.js'), 'utf8');
+const start = source.indexOf('function moduleInputCost(');
+const end = source.indexOf('\nfunction summary()', start);
+const context = vm.createContext({});
+vm.runInContext(source.slice(start, end), context);
+const cost = context.moduleInputCost;
+assert.equal(cost({costo_unitario_total: 300, cantidad_modulos: 3}, {cantidad: 3}), 300, 'Reopening must not multiply saved module costs twice');
+assert.equal(cost({costo_unitario_total: 300, cantidad_modulos: 3}, {cantidad: 5}), 500, 'Changing module quantity scales from the saved quantity');
+assert.equal(cost({costo_unitario_total: 100}, {cantidad: 3}), 300, 'New inputs contain a per-module cost');
+assert.equal(cost({costo_unitario_total: 300, cantidad_modulos: 3}, {cantidad: 1}), 100);
+assert.equal(cost({costo_unitario_total: 12.35}, {}), 12.35);
+console.log('OK presupuesto_editor_totals_test');

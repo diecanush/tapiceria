@@ -208,8 +208,13 @@ class BudgetTreeComponent {
 const legacyTreeRender=draw;
 const treeComponent=new BudgetTreeComponent(legacyTreeRender);
 draw=function(resetOpen=false){treeComponent.render(resetOpen)};
-function summary(){let work=0,materials=0;(state.items||[]).forEach(i=>{const q=Math.max(1,Number(i.cantidad||1));work+=Number(i.mano_obra_unitaria||0)*q;(i.modulos||[]).forEach(m=>(m.capas||[]).forEach(l=>(l.insumos||[]).forEach(x=>materials+=Number(x.costo_unitario_total||0)*q)))});const subtotal=work+materials,marginPercent=Math.max(0,Number(state.margen||0)),marginAmount=subtotal*marginPercent/100,total=subtotal+marginAmount;$('#summary').textContent=`Mano de obra: ${money(work)} · Materiales: ${money(materials)} · Subtotal: ${money(subtotal)} · Margen (${marginPercent}%): ${money(marginAmount)} · Total estimado: ${money(total)}`}
-summary=function(){let work=0,materials=0;(state.items||[]).forEach(i=>{const q=Math.max(1,Number(i.cantidad||1));work+=Number(i.mano_obra_unitaria||0)*q;(i.modulos||[]).forEach(m=>(m.capas||[]).forEach(l=>(l.insumos||[]).forEach(x=>materials+=Number(x.costo_unitario_total||0)*Math.max(1,Number(m.cantidad||1))*q)))});const subtotal=work+materials,marginPercent=Math.max(0,Number(state.margen||0)),marginAmount=subtotal*marginPercent/100,total=subtotal+marginAmount;$('#summary').textContent=`Mano de obra: ${money(work)} · Materiales: ${money(materials)} · Subtotal: ${money(subtotal)} · Margen (${marginPercent}%): ${money(marginAmount)} · Total estimado: ${money(total)}`}
+// Saved input costs already include cantidad_modulos; newly edited inputs are per module.
+function moduleInputCost(input,module){
+ const savedModules=Math.max(1,Number(input.cantidad_modulos||1));
+ const currentModules=Math.max(1,Number(module.cantidad||1));
+ return Math.round((Number(input.costo_unitario_total||0)/savedModules)*currentModules*100)/100;
+}
+function summary(){let work=0,materials=0;(state.items||[]).forEach(i=>{const q=Math.max(1,Number(i.cantidad||1));work+=Number(i.mano_obra_unitaria||0)*q;(i.modulos||[]).forEach(m=>(m.capas||[]).forEach(l=>(l.insumos||[]).forEach(x=>materials+=moduleInputCost(x,m)*q)))});const subtotal=work+materials,marginPercent=Math.max(0,Number(state.margen||0)),marginAmount=subtotal*marginPercent/100,total=subtotal+marginAmount;$('#summary').textContent=`Mano de obra: ${money(work)} · Materiales: ${money(materials)} · Subtotal: ${money(subtotal)} · Margen (${marginPercent}%): ${money(marginAmount)} · Total estimado: ${money(total)}`}
 function foamThickness(name){const match=String(name||'').match(/(\d+(?:[.,]\d+)?)\s*cm/i);return match?Number(match[1].replace(',','.')):0}
 function edgeDefaults(type){const value=['tela','guata','fliselina','cierre','cordon'].includes(type)?'ambos':'ninguno';return{superior:value,derecho:value,inferior:value,izquierdo:value}}
 function edgeAllowance(value){return value==='fijacion'?5:value==='costura'?2:value==='ambos'?7:0}
