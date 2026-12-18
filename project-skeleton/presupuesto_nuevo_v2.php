@@ -643,6 +643,21 @@ render_page_start('Presupuestos por muebles');
 <?php if ($viewing !== null): ?>
 <script>
 (() => {
+  const originalTitle = document.title;
+  const printNameParts = <?= json_encode([
+      'Presupuesto',
+      $clientNames[(int) ($viewing['cliente_id'] ?? 0)] ?? 'Sin cliente',
+      implode(' - ', array_unique(array_filter(array_map(
+          static fn (array $item): string => trim((string) ($item['trabajo_tipo'] ?? '')),
+          (array) ($viewing['items'] ?? [])
+      )))) ?: (trim((string) ($viewing['detalle'] ?? '')) ?: 'Trabajo'),
+      (string) ($viewing['fecha'] ?? date('Y-m-d')),
+      '#' . (int) ($viewing['id'] ?? 0),
+  ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  const printTitle = printNameParts.map(part => String(part)
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, ' ')
+    .replace(/\s+/g, ' ').trim().replace(/[. ]+$/g, '')
+    .slice(0, 80)).filter(Boolean).join(' - ');
   const shareText = document.getElementById('budget-share-text').value;
   document.getElementById('share-budget').onclick = () => {
     window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank', 'noopener,noreferrer');
@@ -660,15 +675,18 @@ render_page_start('Presupuestos por muebles');
   };
   let detailStates = [];
   window.printBudget = (mode) => {
+    document.title = printTitle;
     document.body.classList.toggle('print-budget', mode === 'budget');
     window.print();
   };
   const prepareDetailPrint = () => {
+    document.title = printTitle;
     if (document.body.classList.contains('print-budget')) return;
     detailStates = [...document.querySelectorAll('.detail-view details')].map(detail => ({detail, open: detail.open}));
     detailStates.forEach(({detail}) => { detail.open = true; });
   };
   const restoreDetailPrint = () => {
+    document.title = originalTitle;
     detailStates.forEach(({detail, open}) => { detail.open = open; });
     detailStates = [];
     document.body.classList.remove('print-budget');
