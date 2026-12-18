@@ -360,7 +360,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode(['ok' => true, 'id' => (int) $payload['id']], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    redirect_with_message('presupuesto_nuevo_v2.php?editar_v2=' . $payload['id'], $action === 'finalize' ? 'Presupuesto finalizado.' : 'Borrador guardado.');
+    redirect_with_message('presupuesto_nuevo_v2.php?ver_v2=' . $payload['id'], $action === 'finalize' ? 'Presupuesto finalizado.' : 'Borrador guardado.');
 }
 
 $budgets = $presupuestos;
@@ -400,8 +400,8 @@ render_page_start('Presupuestos por muebles');
 .budget-history-wrap{overflow-x:auto}.budget-history{min-width:940px}.budget-history th,.budget-history td{white-space:nowrap}.budget-history .history-description{white-space:normal;min-width:150px}.budget-history .history-actions{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}.budget-history .history-actions .action-link,.budget-history .history-actions button{width:auto;margin:0;padding:6px 8px;line-height:1.2}.budget-history .history-actions .danger-btn{margin-left:0}
 .detail-tree{margin:8px 0;border-left:3px solid #d4dae2;padding-left:10px}.detail-item{border-color:#47739f}.detail-module{border-color:#708f58}.detail-layer{border-color:#aa7c4f}.detail-tree>summary{cursor:pointer;padding:7px 4px;font-weight:700}.detail-children{padding:2px 0 4px}.detail-supply{margin:8px 0;padding:9px;background:#f7f9fb;border:1px solid #d9e1ea;border-radius:5px}.detail-supply>summary{cursor:pointer;font-weight:700}.detail-supply-meta{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 0;color:#3f4d5d}.detail-pieces{width:100%;border-collapse:collapse;margin-top:7px;font-size:13px}.detail-pieces th,.detail-pieces td{border:1px solid #d9e1ea;padding:5px 6px;text-align:left}.detail-pieces th{background:#edf2f7}.detail-empty{color:#667788;font-style:italic;margin:7px 0}
 .detail-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.detail-header h3{margin:0}.detail-totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0;padding:10px;background:#f4f8fc;border:1px solid #b9c9dc;border-radius:6px}.detail-totals strong{display:block;font-size:12px;color:#56616f}.detail-totals span{font-weight:700}.detail-view>p:nth-of-type(2){display:none}
-.budget-print-view{display:none}.budget-print-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.budget-print-view h1{margin:0 0 12px}.budget-print-view table{width:100%;border-collapse:collapse;margin-top:18px}.budget-print-view th,.budget-print-view td{border:1px solid #333;padding:8px;text-align:left}.budget-print-view th{background:#edf2f7}.budget-print-view .money{text-align:right;white-space:nowrap}.budget-print-view tfoot td{font-weight:700}
-@media print{ @page{margin:12mm} body{background:#fff!important;color:#000!important}.topbar,.container>h2,.detail-history,#budget-form,.no-print{display:none!important}.container{max-width:none!important;margin:0!important;padding:0!important}.detail-view{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}.detail-header button{display:none!important}.detail-view>p:nth-of-type(2){display:none}.detail-totals{grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid #999}.detail-tree{break-inside:auto;page-break-inside:auto}.detail-supply{break-inside:avoid;page-break-inside:avoid}.detail-tree>summary,.detail-supply>summary{color:#000}.detail-pieces{font-size:10px}body.print-budget .detail-view{display:none!important}body.print-budget .budget-print-view{display:block!important}body.print-budget .budget-print-view h1{font-size:22px}}
+.budget-print-view{display:block;max-width:620px;margin:20px auto;overflow-wrap:anywhere}.customer-item{border-top:1px solid #dce2e8;padding:12px 0}.customer-item h3{margin:0 0 8px}.customer-module{margin:12px 0}.customer-module ul{padding-left:22px}.customer-module li{margin:6px 0}.customer-totals{border-top:2px solid #333;margin-top:20px}.customer-totals p{display:flex;justify-content:space-between;gap:16px}.customer-totals strong{white-space:nowrap}.customer-total{font-size:1.15em;border-top:1px solid #ccc;padding-top:12px}@media(max-width:480px){.budget-print-view{padding:16px}.customer-totals p{flex-direction:column;gap:4px}}.budget-print-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.budget-print-view h1{margin:0 0 12px}.budget-print-view table{width:100%;border-collapse:collapse;margin-top:18px}.budget-print-view th,.budget-print-view td{border:1px solid #333;padding:8px;text-align:left}.budget-print-view th{background:#edf2f7}.budget-print-view .money{text-align:right;white-space:nowrap}.budget-print-view tfoot td{font-weight:700}
+@media print{ @page{margin:12mm} body{background:#fff!important;color:#000!important}.topbar,.container>h2,.detail-history,#budget-form,.no-print{display:none!important}.container{max-width:none!important;margin:0!important;padding:0!important}.detail-view{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}.detail-header button{display:none!important}.detail-view>p:nth-of-type(2){display:none}.detail-totals{grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid #999}.detail-tree{break-inside:auto;page-break-inside:auto}.detail-supply{break-inside:avoid;page-break-inside:avoid}.detail-tree>summary,.detail-supply>summary{color:#000}.detail-pieces{font-size:10px}body:not(.print-budget) .budget-print-view{display:none!important}body.print-budget .detail-view{display:none!important}body.print-budget .budget-print-view{display:block!important}body.print-budget .budget-print-view h1{font-size:22px}}
 @media(max-width:800px){.budget-grid,.item-grid,.module-grid,.node-fields,.insumo-row,.piece-row{grid-template-columns:1fr 1fr}.tree.layer .node-fields{grid-template-columns:1fr}}
 </style>
 
@@ -573,30 +573,91 @@ render_page_start('Presupuestos por muebles');
 <?php endif; ?>
 
 <?php if ($viewing !== null): ?>
-<section class="budget-print-view">
-  <?php $viewClientId = (int) ($viewing['cliente_id'] ?? 0); ?>
-  <h1>Presupuesto</h1>
-  <p><strong>Cliente:</strong> <?= h($clientNames[$viewClientId] ?? ($viewClientId > 0 ? 'Cliente #' . $viewClientId : 'Sin cliente')) ?></p>
-  <table>
-    <thead><tr><th>Mueble</th><th>Trabajo</th><th>Cantidad</th><th class="money">Mano de obra</th><th class="money">Materiales</th></tr></thead>
-    <tbody>
-    <?php foreach ((array) ($viewing['items'] ?? []) as $printItem): ?>
-      <?php
-      $printQuantity = max(1, (int) ($printItem['cantidad'] ?? 1));
-      $printLabor = (float) ($printItem['mano_obra_unitaria'] ?? 0) * $printQuantity;
-      $printMaterials = $viewItemMaterials((array) $printItem) * $printQuantity;
-      ?>
-      <tr><td><?= h((string) ($printItem['tipo_mueble'] ?? 'Mueble')) ?></td><td><?= h((string) ($printItem['trabajo_tipo'] ?? '')) ?></td><td><?= $printQuantity ?></td><td class="money"><?= money($printLabor) ?></td><td class="money"><?= money($printMaterials) ?></td></tr>
-    <?php endforeach; ?>
-    </tbody>
-    <tfoot><tr><td colspan="4">Total del presupuesto</td><td class="money"><?= money($viewTotal) ?></td></tr></tfoot>
-  </table>
+<section class="budget-print-view card" id="customer-budget">
+  <?php
+  $viewClientId = (int) ($viewing['cliente_id'] ?? 0);
+  $customerMaterials = $viewTotal - $viewLabor;
+  $budgetText = ['*Presupuesto #' . (int) ($viewing['id'] ?? 0) . '*',
+      'Fecha: ' . (string) ($viewing['fecha'] ?? ''),
+      'Cliente: ' . ($clientNames[$viewClientId] ?? 'Sin cliente')];
+  if (trim((string) ($viewing['detalle'] ?? '')) !== '') {
+      $budgetText[] = (string) $viewing['detalle'];
+  }
+  ?>
+  <h1>Presupuesto #<?= (int) ($viewing['id'] ?? 0) ?></h1>
+  <p>Fecha: <?= h((string) ($viewing['fecha'] ?? '')) ?></p>
+  <p><strong>Cliente:</strong> <?= h($clientNames[$viewClientId] ?? 'Sin cliente') ?></p>
+  <p><?= nl2br(h((string) ($viewing['detalle'] ?? ''))) ?></p>
+  <h2>Trabajo a realizar</h2>
+  <?php foreach ((array) ($viewing['items'] ?? []) as $printItem): ?>
+    <?php
+    $itemTitle = (string) ($printItem['tipo_mueble'] ?? 'Mueble') . ' x ' . max(1, (int) ($printItem['cantidad'] ?? 1));
+    $workTitle = (string) ($printItem['trabajo_tipo'] ?? '');
+    $budgetText[] = "\n*" . $itemTitle . '*';
+    if ($workTitle !== '') $budgetText[] = 'Trabajo: ' . $workTitle;
+    ?>
+    <article class="customer-item">
+      <h3><?= h($itemTitle) ?></h3>
+      <?php if ($workTitle !== ''): ?><p><?= h($workTitle) ?></p><?php endif; ?>
+      <?php foreach ((array) ($printItem['modulos'] ?? []) as $printModule): ?>
+        <?php
+        $moduleTitle = str_replace('_', ' ', (string) ($printModule['tipo'] ?? 'Módulo')) . ' x ' . max(1, (int) ($printModule['cantidad'] ?? 1)) . ' por mueble';
+        $budgetText[] = '- Módulo: ' . $moduleTitle;
+        ?>
+        <div class="customer-module"><strong><?= h($moduleTitle) ?></strong>
+          <ul>
+          <?php foreach ((array) ($printModule['capas'] ?? []) as $printLayer): ?>
+            <?php
+            $layerTitle = str_replace('_', ' ', (string) ($printLayer['tipo'] ?? 'Capa'));
+            $supplyNames = array_values(array_unique(array_filter(array_map(static fn (array $input): string => trim((string) ($input['nombre'] ?? $input['tipo'] ?? '')), (array) ($printLayer['insumos'] ?? [])))));
+            $layerText = $layerTitle . ($supplyNames ? ': ' . implode(', ', $supplyNames) : '');
+            $budgetText[] = '  - Capa: ' . $layerText;
+            ?>
+            <li><?= h($layerText) ?></li>
+          <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endforeach; ?>
+    </article>
+  <?php endforeach; ?>
+  <div class="customer-totals">
+    <p><span>Mano de obra</span><strong><?= money($viewLabor) ?></strong></p>
+    <p><span>Materiales, insumos y gastos varios</span><strong><?= money($customerMaterials) ?></strong></p>
+    <p class="customer-total"><span>Total del presupuesto</span><strong><?= money($viewTotal) ?></strong></p>
+  </div>
+  <?php
+  $budgetText[] = "\nMano de obra: " . money($viewLabor);
+  $budgetText[] = 'Materiales, insumos y gastos varios: ' . money($customerMaterials);
+  $budgetText[] = '*Total del presupuesto: ' . money($viewTotal) . '*';
+  ?>
+  <div class="budget-print-actions no-print">
+    <button type="button" class="secondary-btn" onclick="window.printBudget('budget')">Guardar PDF / Imprimir</button>
+    <button type="button" id="share-budget">Enviar por WhatsApp</button>
+    <button type="button" class="secondary-btn" id="copy-budget">Copiar texto</button>
+    <span id="share-status" role="status"></span>
+  </div>
+  <textarea id="budget-share-text" hidden><?= h(implode("\n", $budgetText)) ?></textarea>
 </section>
 <?php endif; ?>
 
 <?php if ($viewing !== null): ?>
 <script>
 (() => {
+  const shareText = document.getElementById('budget-share-text').value;
+  document.getElementById('share-budget').onclick = () => {
+    window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank', 'noopener,noreferrer');
+  };
+  document.getElementById('copy-budget').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(shareText);
+      document.getElementById('share-status').textContent = 'Texto copiado.';
+    } catch {
+      const field = document.getElementById('budget-share-text');
+      field.hidden = false;
+      field.select();
+      document.getElementById('share-status').textContent = 'Seleccioná y copiá el texto para compartirlo.';
+    }
+  };
   let detailStates = [];
   window.printBudget = (mode) => {
     document.body.classList.toggle('print-budget', mode === 'budget');
@@ -639,7 +700,7 @@ render_page_start('Presupuestos por muebles');
   <input type="hidden" name="action" id="save-action" value="save">
   <input type="hidden" name="presupuesto_payload" id="payload">
   <section class="card">
-    <h2><?= $editing ? 'Editar presupuesto #' . (int) $editing['id'] : 'Nuevo presupuesto' ?></h2>
+    <h2><?= $editing ? 'Editar presupuesto #' . (int) $editing['id'] : 'Nuevo presupuesto' ?></h2><?php if ($editing): ?><a class="secondary-btn action-link" href="?ver_v2=<?= (int) $editing['id'] ?>#customer-budget">Ver presupuesto para compartir</a><?php endif; ?>
     <div class="budget-grid">
       <label>Cliente<select id="cliente" required><option value="">Seleccionar...</option><?php foreach ($clientes as $client): ?><option value="<?= (int) $client['id'] ?>"><?= h((string) $client['nombre']) ?></option><?php endforeach; ?></select></label>
       <label>Descripción<input id="detalle" type="text"></label>
